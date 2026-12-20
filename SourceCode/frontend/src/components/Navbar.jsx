@@ -1,12 +1,12 @@
 import { Link as RouterLink, NavLink, useNavigate } from 'react-router-dom';
 import { AppBar, Badge, Box, Button, Container, IconButton, Toolbar, Tooltip, Typography } from '@mui/material';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import StorefrontIcon from '@mui/icons-material/Storefront';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import Logo from './Logo';
 
 const navSx = { color: 'text.primary', '&.active': { color: 'primary.main', bgcolor: 'action.selected' } };
 
@@ -24,11 +24,11 @@ export default function Navbar() {
     <AppBar position="sticky" color="inherit" elevation={0} sx={{ borderBottom: '1px solid #e3e5ee' }}>
       <Container maxWidth="lg">
         <Toolbar disableGutters sx={{ gap: 1 }}>
-          <StorefrontIcon color="primary" />
-          <Typography variant="h6" component={RouterLink} to="/"
-            sx={{ color: 'primary.main', textDecoration: 'none', fontWeight: 800, mr: 2 }}>
-            ShopNest
-          </Typography>
+          <Box component={RouterLink} to="/" aria-label="ShopNest home"
+            sx={{ display: 'flex', alignItems: 'center', gap: 1, textDecoration: 'none', mr: 2 }}>
+            <Logo size={32} />
+            <Typography variant="h6" component="span" sx={{ color: 'primary.main', fontWeight: 800 }}>ShopNest</Typography>
+          </Box>
           <Box sx={{ flexGrow: 1 }} />
 
           {isLoggedIn && (

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { Alert, Avatar, Box, Button, Card, CardContent, Chip, Stack, TextField, Typography } from '@mui/material';
 import QuestionAnswerIcon from '@mui/icons-material/QuestionAnswer';
-import StorefrontIcon from '@mui/icons-material/Storefront';
+import Logo from './Logo';
 import { api, formatDate } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useNotify } from '../context/NotifyContext';
@@ -76,7 +76,7 @@ export default function QuestionsSection({ productId }) {
               </Stack>
               {q.answer && (
                 <Stack direction="row" spacing={1.5} sx={{ mt: 2, ml: { sm: 5 }, p: 1.5, bgcolor: '#eef0fb', borderRadius: 2 }}>
-                  <Avatar sx={{ width: 32, height: 32, bgcolor: 'secondary.main' }}><StorefrontIcon fontSize="small" /></Avatar>
+                  <Logo size={32} title="Seller" />
                   <Box>
                     <Typography>{q.answer}</Typography>
                     <Typography variant="caption" color="text.secondary">Seller · {formatDate(q.answeredAt)}</Typography>
